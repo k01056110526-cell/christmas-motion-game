@@ -2993,19 +2993,20 @@ const SnowmanGame = {
         c.clip();
         c.drawImage(im, -ww / 2, -hh, ww, hh);
         c.restore();
-        // 자른 단면을 눈으로 덮어 자연스럽게
+        // 자른 단면을 부드러운 눈가루로 덮어 자연스럽게
         if (p < .995) {
           const capW = ww * [0, 1.02, .86, .62, 1][clamp(this.stage, 0, 4)];
           const bh = hh * .032;
           c.save();
-          const g2 = c.createLinearGradient(0, cutY - bh, 0, cutY + bh);
+          c.translate(0, cutY);
+          c.scale(1, (bh * 2) / capW);
+          const g2 = c.createRadialGradient(0, 0, capW * .08, 0, 0, capW * .5);
           g2.addColorStop(0, 'rgba(255,255,255,.99)');
-          g2.addColorStop(.6, 'rgba(248,253,255,.95)');
-          g2.addColorStop(1, 'rgba(226,242,252,.35)');
+          g2.addColorStop(.6, 'rgba(248,253,255,.94)');
+          g2.addColorStop(.85, 'rgba(240,250,255,.55)');
+          g2.addColorStop(1, 'rgba(240,250,255,0)');
           c.fillStyle = g2;
-          c.beginPath();
-          c.ellipse(0, cutY, capW / 2, bh, 0, 0, TAU);
-          c.fill();
+          c.beginPath(); c.arc(0, 0, capW * .5, 0, TAU); c.fill();
           c.restore();
         }
       }
