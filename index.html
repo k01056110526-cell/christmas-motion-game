@@ -2280,12 +2280,12 @@ const ReindeerGame = {
     const s = this.reindeerSize();
     c.save();
     if (this.invuln > 0 && Math.floor(this.invuln * 12) % 2 === 0) c.globalAlpha = .45;
-    const chScale = s * 36;
-    Chars.draw(c, 0, x - 8 * s, y - 57 * s, chScale, {
+    const chScale = s * 50;
+    Chars.draw(c, 0, x - 2 * s, y - 48 * s, chScale, {
       swing: this.swing, facing: 1, moving: this.onGround ? 1 : 0, jump: 0,
     });
     if (CFG.players === 2) {
-      Chars.draw(c, 1, x - 27 * s, y - 53 * s, chScale * 0.9, {
+      Chars.draw(c, 1, x - 26 * s, y - 44 * s, chScale * 0.88, {
         swing: -this.swing, facing: 1, moving: this.onGround ? 1 : 0, jump: 0,
       });
     }
@@ -2985,20 +2985,27 @@ const SnowmanGame = {
 
       // 바닥부터 쌓아 올리기
       if (p > 0.001) {
+        const cutY = -hh * p;
         c.save();
         c.beginPath();
-        c.rect(-ww, -hh * p, ww * 2, hh * p + 2);
+        c.rect(-ww, cutY, ww * 2, hh * p + 2);
         c.clip();
         c.drawImage(im, -ww / 2, -hh, ww, hh);
         c.restore();
-        // 쌓이는 맨 윗면에 눈 먼지
+        // 자른 단면을 눈더미로 가려 준다 (쌓이는 느낌)
         if (p < .995) {
-          const yy = -hh * p;
           c.save();
-          c.globalAlpha = .85;
-          c.fillStyle = '#f4fbff';
+          const band = hh * .045;
+          const grad = c.createLinearGradient(0, cutY - band, 0, cutY + band);
+          grad.addColorStop(0, 'rgba(255,255,255,.98)');
+          grad.addColorStop(1, 'rgba(226,242,252,.92)');
+          c.fillStyle = grad;
           c.beginPath();
-          c.ellipse(0, yy, ww * .30, hh * .012, 0, 0, TAU);
+          c.moveTo(-ww * .86, cutY + band * .9);
+          c.quadraticCurveTo(-ww * .52, cutY - band * 1.25, -ww * .18, cutY - band * .55);
+          c.quadraticCurveTo(ww * .10, cutY + band * .15, ww * .40, cutY - band * .95);
+          c.quadraticCurveTo(ww * .70, cutY - band * 1.4, ww * .86, cutY + band * .9);
+          c.closePath();
           c.fill();
           c.restore();
         }
