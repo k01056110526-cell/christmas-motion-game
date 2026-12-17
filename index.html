@@ -2280,12 +2280,12 @@ const ReindeerGame = {
     const s = this.reindeerSize();
     c.save();
     if (this.invuln > 0 && Math.floor(this.invuln * 12) % 2 === 0) c.globalAlpha = .45;
-    const chScale = s * 42;
-    Chars.draw(c, 0, x - 14 * s, y - 66 * s, chScale, {
+    const chScale = s * 36;
+    Chars.draw(c, 0, x - 8 * s, y - 57 * s, chScale, {
       swing: this.swing, facing: 1, moving: this.onGround ? 1 : 0, jump: 0,
     });
     if (CFG.players === 2) {
-      Chars.draw(c, 1, x - 34 * s, y - 60 * s, chScale * 0.9, {
+      Chars.draw(c, 1, x - 27 * s, y - 53 * s, chScale * 0.9, {
         swing: -this.swing, facing: 1, moving: this.onGround ? 1 : 0, jump: 0,
       });
     }
@@ -2508,8 +2508,9 @@ const TreeGame = {
     const rows = 5;
     for (let r = 0; r < rows; r++) {
       const k = (r + 1) / rows;
-      const y = topY + (baseY - topY) * k * 0.94;
-      const hw = halfW * k * 0.84;
+      const f = 0.06 + k * 0.76;               // 나무 높이에서 전구가 놓이는 비율
+      const y = topY + (baseY - topY) * f;
+      const hw = halfW * f * 0.82;
       const n = 2 + r;
       for (let j = 0; j < n; j++) {
         const x = n === 1 ? W / 2 : (W / 2 - hw + (2 * hw) * (j / (n - 1)));
@@ -2904,16 +2905,16 @@ const SnowmanGame = {
         moving: Math.min(1, p.speed / 1200),
         facing: 1,
       });
-      // 빗자루 (오른손 근처에 붙여 들기)
+      // 빗자루 (손에 쥐고 아래로 늘어뜨리기)
       c.save();
-      c.translate(x + h * .27, H * .995 - h * .46);
-      c.rotate(-0.28 + this.swing * .55);
-      c.strokeStyle = '#b3764a'; c.lineWidth = Math.max(3, h * .045);
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(h * .62, h * .12); c.stroke();
-      c.strokeStyle = '#e6c07a'; c.lineWidth = Math.max(2, h * .03);
-      const bx = h * .62, by = h * .12;
+      c.translate(x + h * .30, H * .995 - h * .44);
+      c.rotate(0.95 - this.swing * .45);
+      c.strokeStyle = '#b3764a'; c.lineWidth = Math.max(3, h * .040);
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(h * .52, 0); c.stroke();
+      c.strokeStyle = '#e6c07a'; c.lineWidth = Math.max(2, h * .026);
+      const bx = h * .52;
       for (let k = -2; k <= 2; k++) {
-        c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + h * .2, by + k * h * .045); c.stroke();
+        c.beginPath(); c.moveTo(bx, 0); c.lineTo(bx + h * .17, k * h * .038); c.stroke();
       }
       c.restore();
     });
