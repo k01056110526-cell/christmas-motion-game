@@ -2992,21 +2992,21 @@ const SnowmanGame = {
         c.clip();
         c.drawImage(im, -ww / 2, -hh, ww, hh);
         c.restore();
-        // 자른 단면을 눈더미로 가려 준다 (쌓이는 느낌)
+        // 자른 단면을 눈더미로 가려 준다 (눈사람 몸 기슭을 다라)
         if (p < .995) {
+          const band = hh * .03;
           c.save();
-          const band = hh * .045;
-          const grad = c.createLinearGradient(0, cutY - band, 0, cutY + band);
-          grad.addColorStop(0, 'rgba(255,255,255,.98)');
-          grad.addColorStop(1, 'rgba(226,242,252,.92)');
-          c.fillStyle = grad;
           c.beginPath();
-          c.moveTo(-ww * .86, cutY + band * .9);
-          c.quadraticCurveTo(-ww * .52, cutY - band * 1.25, -ww * .18, cutY - band * .55);
-          c.quadraticCurveTo(ww * .10, cutY + band * .15, ww * .40, cutY - band * .95);
-          c.quadraticCurveTo(ww * .70, cutY - band * 1.4, ww * .86, cutY + band * .9);
-          c.closePath();
-          c.fill();
+          c.rect(-ww, cutY - band, ww * 2, band * 2);
+          c.clip();
+          c.drawImage(im, -ww / 2, -hh, ww, hh);
+          c.globalCompositeOperation = 'source-atop';
+          const grad = c.createLinearGradient(0, cutY - band, 0, cutY + band);
+          grad.addColorStop(0, 'rgba(255,255,255,.95)');
+          grad.addColorStop(.55, 'rgba(248,253,255,.98)');
+          grad.addColorStop(1, 'rgba(226,242,252,.55)');
+          c.fillStyle = grad;
+          c.fillRect(-ww, cutY - band, ww * 2, band * 2);
           c.restore();
         }
       }
