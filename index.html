@@ -124,7 +124,7 @@ h1,h2,h3,.jua{font-family:"Jua","Jiho","Apple SD Gothic Neo","Malgun Gothic",sys
   border:1px solid #ffffff33;transform:scaleX(-1);
 }
 #camPrev.nomirror{transform:none}
-#camSrc{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1;transform:scaleX(-1)}
+#camSrc{position:fixed;left:0;bottom:0;width:64px;height:48px;opacity:.02;pointer-events:none;z-index:-1;transform:scaleX(-1)}
 /* ---- game cards ---- */
 .games{position:relative;z-index:1;display:grid;gap:11px;grid-template-columns:1fr;margin:6px 0 4px}
 @media(min-width:640px){.games{grid-template-columns:1fr 1fr}}
@@ -340,7 +340,7 @@ h1,h2,h3,.jua{font-family:"Jua","Jiho","Apple SD Gothic Neo","Malgun Gothic",sys
     <div id="endPanel" class="endpanel hidden"></div>
   </section>
 </div>
-<video id="camSrc" class="hidden" playsinline muted autoplay></video>
+<video id="camSrc" playsinline muted autoplay></video>
 
 <script>
 /* =========================================================
