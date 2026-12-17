@@ -2969,7 +2969,6 @@ const SnowmanGame = {
     const H = G.H;
     const pop = 1 + this.stagePop * .12;
     const lift = this.jumpY || 0;
-    const p = clamp(this.progress, 0, 1);
     c.save();
     c.translate(x, base - lift);
     c.scale(pop, pop);
@@ -2978,12 +2977,14 @@ const SnowmanGame = {
     if (im) {
       const hh = H * .44;
       const ww = hh * (im.naturalWidth / im.naturalHeight);
+      // 단계별로 드러내는 높이 (공과 공 사이 경계)
+      const revealTable = [0, .45, .68, .89, 1];
+      const p = revealTable[clamp(this.stage, 0, 4)];
       // 아직 안 만든 부분은 점선 실루엣으로
-      if (p < .28) dashedGuide(c, 0, -hh * .22, hh * .215, { w: Math.max(2.5, hh * .008) });
-      if (p < .58) dashedGuide(c, 0, -hh * .55, hh * .155, { w: Math.max(2.5, hh * .008) });
-      if (p < .88) dashedGuide(c, 0, -hh * .79, hh * .115, { w: Math.max(2.5, hh * .008) });
+      if (this.stage < 1) dashedGuide(c, 0, -hh * .22, hh * .215, { w: Math.max(2.5, hh * .008) });
+      if (this.stage < 2) dashedGuide(c, 0, -hh * .55, hh * .155, { w: Math.max(2.5, hh * .008) });
+      if (this.stage < 3) dashedGuide(c, 0, -hh * .79, hh * .115, { w: Math.max(2.5, hh * .008) });
 
-      // 바닥부터 쌓아 올리기
       if (p > 0.001) {
         const cutY = -hh * p;
         c.save();
@@ -2992,21 +2993,19 @@ const SnowmanGame = {
         c.clip();
         c.drawImage(im, -ww / 2, -hh, ww, hh);
         c.restore();
-        // 자른 단면을 눈더미로 가려 준다 (눈사람 몸 기슭을 다라)
+        // 자른 단면을 눈으로 덮어 자연스럽게
         if (p < .995) {
-          const band = hh * .03;
+          const capW = ww * [0, 1.02, .86, .62, 1][clamp(this.stage, 0, 4)];
+          const bh = hh * .032;
           c.save();
+          const g2 = c.createLinearGradient(0, cutY - bh, 0, cutY + bh);
+          g2.addColorStop(0, 'rgba(255,255,255,.99)');
+          g2.addColorStop(.6, 'rgba(248,253,255,.95)');
+          g2.addColorStop(1, 'rgba(226,242,252,.35)');
+          c.fillStyle = g2;
           c.beginPath();
-          c.rect(-ww, cutY - band, ww * 2, band * 2);
-          c.clip();
-          c.drawImage(im, -ww / 2, -hh, ww, hh);
-          c.globalCompositeOperation = 'source-atop';
-          const grad = c.createLinearGradient(0, cutY - band, 0, cutY + band);
-          grad.addColorStop(0, 'rgba(255,255,255,.95)');
-          grad.addColorStop(.55, 'rgba(248,253,255,.98)');
-          grad.addColorStop(1, 'rgba(226,242,252,.55)');
-          c.fillStyle = grad;
-          c.fillRect(-ww, cutY - band, ww * 2, band * 2);
+          c.ellipse(0, cutY, capW / 2, bh, 0, 0, TAU);
+          c.fill();
           c.restore();
         }
       }
